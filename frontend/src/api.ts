@@ -72,33 +72,33 @@ export async function apiRequest<T = any>(path: string, options: RequestInit = {
 
 export const SEVERITY_STYLES: Record<string, { pill: string; text: string; bar: string; icon: string }> = {
   Critical: {
-    pill: 'bg-[#e11d48] text-white border-[#9f1239]',
-    text: 'text-[#be123c]',
-    bar: '#e11d48',
+    pill: 'bg-rose-500/15 text-rose-300 border border-rose-500/40',
+    text: 'text-rose-400',
+    bar: '#f43f5e',
     icon: '▲',
   },
   High: {
-    pill: 'bg-[#ea580c] text-white border-[#9a3412]',
-    text: 'text-[#c2410c]',
-    bar: '#ea580c',
+    pill: 'bg-orange-500/15 text-orange-300 border border-orange-500/40',
+    text: 'text-orange-400',
+    bar: '#fb923c',
     icon: '◆',
   },
   Medium: {
-    pill: 'bg-[#d97706] text-white border-[#92400e]',
-    text: 'text-[#b45309]',
-    bar: '#d97706',
+    pill: 'bg-amber-500/15 text-amber-300 border border-amber-500/40',
+    text: 'text-amber-300',
+    bar: '#fbbf24',
     icon: '●',
   },
   Low: {
-    pill: 'bg-[#2563eb] text-white border-[#1e40af]',
-    text: 'text-[#1d4ed8]',
-    bar: '#2563eb',
+    pill: 'bg-sky-500/15 text-sky-300 border border-sky-500/40',
+    text: 'text-sky-400',
+    bar: '#38bdf8',
     icon: '▪',
   },
   Verified: {
-    pill: 'bg-[#059669] text-white border-[#065f46]',
-    text: 'text-[#047857]',
-    bar: '#059669',
+    pill: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40',
+    text: 'text-emerald-400',
+    bar: '#10b981',
     icon: '✓',
   },
 };
@@ -107,17 +107,17 @@ export function provenanceBadge(evidenceType: string): { label: string; cls: str
   if (evidenceType === 'ACTUAL_SCAN_EVIDENCE' || evidenceType === 'ACTUAL_SCAN') {
     return {
       label: 'ACTUAL SCAN EVIDENCE',
-      cls: 'bg-[#059669] text-white',
+      cls: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40',
     };
   }
   if (evidenceType === 'USER_REGISTERED') {
     return {
       label: 'USER REGISTERED',
-      cls: 'bg-[#0891b2] text-white',
+      cls: 'bg-sky-500/15 text-sky-300 border border-sky-500/40',
     };
   }
   return {
     label: 'SAMPLE / LAB SIMULATION',
-    cls: 'bg-[#7c3aed] text-white',
+    cls: 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/40',
   };
 }

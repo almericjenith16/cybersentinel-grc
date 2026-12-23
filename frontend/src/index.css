@@ -3,27 +3,25 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --in-oklab: ;
   --in-oklch: ;
-  --canvas-oat: #f7f3ea;
-  --surface-ivory: #fffdf8;
-  --surface-sage: #edf7ef;
-  --surface-cream: #fdf5e4;
-  --surface-sky: #ebf3fe;
-  --surface-lavender: #f3effd;
-  --surface-blush: #fdf0f3;
-  --ink-primary: #141923;
-  --ink-secondary: #434b5c;
-  --stone-border: #c6bfa9;
-
-  /* Ultracolored dominant data accents */
-  --data-critical: #e11d48;
-  --data-high: #ea580c;
-  --data-medium: #d97706;
-  --data-low: #2563eb;
-  --data-emerald: #059669;
-  --data-violet: #7c3aed;
-  --data-cyan: #0891b2;
+  --bg-obsidian: #070a10;
+  --bg-surface: #0d121b;
+  --bg-elevated: #111827;
+  --bg-input: #090d15;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --accent-cyan: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-emerald: #10b981;
+  --scrollbar-thumb: #334155;
+  --scrollbar-track: #0b0f17;
+  accent-color: #38bdf8;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
@@ -41,19 +39,25 @@ html,
 body {
   overflow-x: hidden;
   max-inline-size: 100%;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  line-height: 1.5;
 }
 
 body {
   margin: 0;
-  color: var(--ink-primary);
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  background-color: var(--canvas-oat);
+  font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   background-image:
-    radial-gradient(circle at 8% 10%, rgba(167, 243, 208, 0.34), transparent 36%),
-    radial-gradient(circle at 92% 12%, rgba(253, 230, 138, 0.34), transparent 34%),
-    radial-gradient(circle at 82% 86%, rgba(196, 181, 253, 0.28), transparent 38%),
-    linear-gradient(155deg var(--in-oklab), #f8f4ec 0%, #f3f7f2 52%, #f8f2f5 100%);
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(99, 102, 241, 0.07), transparent 40%),
+    linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   min-block-size: 100dvb;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 /* Accessibility skip link */
@@ -62,8 +66,8 @@ body {
   inset-block-start: -100px;
   inset-inline-start: 1rem;
   z-index: 60;
-  background: var(--data-violet);
-  color: #ffffff;
+  background: #0ea5e9;
+  color: #030712;
   font-weight: 700;
   padding: 0.55rem 1rem;
   border-radius: 0.5rem;
@@ -74,68 +78,65 @@ body {
 }
 
 :where(a:any-link, button, input, select, textarea):focus-visible {
-  outline: 3px solid var(--data-violet);
+  outline: 2px solid var(--accent-cyan);
   outline-offset: 2px;
 }
 
-/* Natural Pastel Card Surfaces with high-contrast data separation */
+/* Dark Obsidian Enterprise Surface Hierarchy */
 .pastel-card {
   min-inline-size: 0;
   max-inline-size: 100%;
-  background: var(--surface-ivory);
-  border: 1.5px solid var(--stone-border);
-  border-radius: 1.15rem;
-  box-shadow: 0 2px 6px rgba(20, 25, 35, 0.04), 0 10px 24px -12px rgba(67, 75, 92, 0.14);
+  background: linear-gradient(180deg var(--in-oklab), rgba(17, 24, 39, 0.92), rgba(13, 18, 27, 0.98));
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px -12px rgba(0, 0, 0, 0.65);
 }
 
 .pastel-sage {
-  background: linear-gradient(145deg var(--in-oklab), #f0f9f2, #e5f5ea);
-  border-color: #93c5a6;
+  background: linear-gradient(160deg var(--in-oklab), rgba(16, 185, 129, 0.08), rgba(13, 18, 27, 0.96));
+  border-color: rgba(16, 185, 129, 0.28);
 }
 
 .pastel-cream {
-  background: linear-gradient(145deg var(--in-oklab), #fef9ec, #fcf0d5);
-  border-color: #dfc17e;
+  background: linear-gradient(160deg var(--in-oklab), rgba(245, 158, 11, 0.08), rgba(13, 18, 27, 0.96));
+  border-color: rgba(245, 158, 11, 0.28);
 }
 
 .pastel-sky {
-  background: linear-gradient(145deg var(--in-oklab), #f1f7fe, #e4effd);
-  border-color: #98bdf0;
+  background: linear-gradient(160deg var(--in-oklab), rgba(56, 189, 248, 0.08), rgba(13, 18, 27, 0.96));
+  border-color: rgba(56, 189, 248, 0.28);
 }
 
 .pastel-lavender {
-  background: linear-gradient(145deg var(--in-oklab), #f7f4fe, #ece6fd);
-  border-color: #b7a2f1;
+  background: linear-gradient(160deg var(--in-oklab), rgba(99, 102, 241, 0.1), rgba(13, 18, 27, 0.97));
+  border-color: rgba(129, 140, 248, 0.28);
 }
 
 .pastel-blush {
-  background: linear-gradient(145deg var(--in-oklab), #fef3f6, #fbe4eb);
-  border-color: #e9a3b6;
+  background: linear-gradient(160deg var(--in-oklab), rgba(244, 63, 94, 0.09), rgba(13, 18, 27, 0.96));
+  border-color: rgba(244, 63, 94, 0.30);
 }
 
-/* Ultracolored Dominant Metric Spectrum Bar */
+/* Precision top telemetry bar */
 .ultra-spectrum-bar {
   background: linear-gradient(
-    90deg var(--in-oklch),
-    #e11d48 0%,
-    #ea580c 24%,
-    #d97706 46%,
-    #059669 72%,
-    #2563eb 88%,
-    #7c3aed 100%
+    90deg var(--in-oklab),
+    #0ea5e9 0%,
+    #6366f1 45%,
+    #10b981 100%
   );
 }
 
-/* Accessible Responsive Table Container (per modern-web-guidance) */
+/* Responsive Dark Data Table */
 .table-wrapper {
   overflow: auto;
   max-inline-size: 100%;
   max-block-size: min(560px, 72dvb);
   scrollbar-gutter: stable;
   container-type: inline-size;
-  border-radius: 0.9rem;
-  border: 1.5px solid var(--stone-border);
-  background: #ffffff;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  background: #0a0f18;
 }
 
 .table-wrapper table {
@@ -148,30 +149,30 @@ body {
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
-  background: #f2ede0;
-  color: #141923;
-  border-block-end: 2px solid #c6bfa9;
-  font-weight: 800;
+  background: #111827;
+  color: #cbd5e1;
+  border-block-end: 1px solid #334155;
+  font-weight: 700;
   text-align: start;
-  padding: 0.75rem 0.9rem;
-  font-size: 0.78rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .table-wrapper tbody td,
 .table-wrapper tbody th {
   padding: 0.75rem 0.9rem;
-  border-block-end: 1px solid #e7e1d4;
+  border-block-end: 1px solid #1a2333;
   vertical-align: top;
+  color: #e2e8f0;
 }
 
 .table-wrapper tbody tr:hover td,
 .table-wrapper tbody tr:hover th {
-  background: #faf6ec;
+  background: rgba(30, 41, 59, 0.45);
 }
 
-/* Contain complex columns/sections cleanly */
 .layout-region-isolate {
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
@@ -183,24 +184,37 @@ body {
   }
 }
 
-/* Native accessible modal dialog styling */
+/* Enterprise Dark Modal Dialog */
 dialog.grc-dialog {
   max-inline-size: min(760px, 94dvw);
   inline-size: 100%;
-  border-radius: 1.25rem;
-  border: 2px solid #7c3aed;
-  background: #fffdf8;
+  border-radius: 1rem;
+  border: 1px solid #334155;
+  background: #0d121b;
   color: var(--ink-primary);
   padding: 1.5rem;
-  box-shadow: 0 24px 60px rgba(20, 25, 35, 0.25);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
 }
 
 dialog.grc-dialog::backdrop {
-  background: rgba(20, 25, 35, 0.45);
-  backdrop-filter: blur(4px);
+  background: rgba(2, 6, 15, 0.78);
+  backdrop-filter: blur(6px);
 }
 
-/* Forced colors safety (WCAG compliance) */
+@supports not (scrollbar-color: auto) {
+  .table-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  .table-wrapper::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
 @media (forced-colors: active) {
   .pastel-card,
   .table-wrapper,

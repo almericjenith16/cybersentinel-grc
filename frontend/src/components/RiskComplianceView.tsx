@@ -53,28 +53,28 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <section className="xl:col-span-5 pastel-card pastel-lavender p-5 space-y-4">
           <div>
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#7c3aed] text-white uppercase">
+            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 uppercase">
               Module 4 • Deterministic Risk Engine
             </span>
-            <h2 className="mt-2 text-xl font-extrabold text-[#141923]">
+            <h2 className="mt-2 text-lg font-extrabold text-slate-50">
               Business-Risk Calculator &amp; Simulator
             </h2>
-            <p className="text-xs font-semibold text-[#475569]">
-              See how asset business criticality &amp; exposure amplify raw technical severity into organizational risk.
+            <p className="text-xs text-slate-400">
+              Model how asset criticality &amp; exposure amplify raw technical severity into organizational risk.
             </p>
           </div>
 
           <form onSubmit={runSimulation} className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="sim-sev" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+                <label htmlFor="sim-sev" className="block text-xs font-semibold text-slate-300 mb-1">
                   Technical Severity
                 </label>
                 <select
                   id="sim-sev"
                   value={simForm.severity}
                   onChange={(e) => setSimForm({ ...simForm, severity: e.target.value })}
-                  className="w-full px-2.5 py-2 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-bold"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-semibold"
                 >
                   <option value="Critical">Critical</option>
                   <option value="High">High</option>
@@ -83,14 +83,14 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
                 </select>
               </div>
               <div>
-                <label htmlFor="sim-exp" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+                <label htmlFor="sim-exp" className="block text-xs font-semibold text-slate-300 mb-1">
                   Exposure Surface
                 </label>
                 <select
                   id="sim-exp"
                   value={simForm.exposure}
                   onChange={(e) => setSimForm({ ...simForm, exposure: e.target.value })}
-                  className="w-full px-2.5 py-2 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-bold"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-semibold"
                 >
                   <option value="Internet-Facing">Internet-Facing (1.25x)</option>
                   <option value="Internal-DMZ">Internal-DMZ (1.0x)</option>
@@ -101,7 +101,7 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="sim-cvss" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+                <label htmlFor="sim-cvss" className="block text-xs font-semibold text-slate-300 mb-1">
                   CVSS Score ({simForm.cvss_score})
                 </label>
                 <input
@@ -112,11 +112,11 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
                   step={0.1}
                   value={simForm.cvss_score}
                   onChange={(e) => setSimForm({ ...simForm, cvss_score: Number(e.target.value) })}
-                  className="w-full accent-[#e11d48]"
+                  className="w-full accent-rose-400"
                 />
               </div>
               <div>
-                <label htmlFor="sim-crit" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+                <label htmlFor="sim-crit" className="block text-xs font-semibold text-slate-300 mb-1">
                   Asset Criticality ({simForm.business_criticality}/5)
                 </label>
                 <input
@@ -127,32 +127,30 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
                   step={1}
                   value={simForm.business_criticality}
                   onChange={(e) => setSimForm({ ...simForm, business_criticality: Number(e.target.value) })}
-                  className="w-full accent-[#7c3aed]"
+                  className="w-full accent-sky-400"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#7c3aed] hover:bg-[#6d28d9]"
+              className="w-full py-2.5 rounded-lg font-bold text-sm text-slate-950 bg-sky-400 hover:bg-sky-300"
             >
               Simulate Organizational Business Risk
             </button>
           </form>
 
           {simResult && (
-            <div className="p-4 rounded-xl bg-white border-2 border-[#7c3aed] space-y-2">
+            <div className="p-4 rounded-xl bg-slate-950 border border-indigo-500/40 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#fef3c7] text-[#92400e]">
+                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">
                   {simResult.simulation_note}
                 </span>
-                <span className="text-2xl font-black text-[#e11d48] tabular-nums">
+                <span className="text-xl font-extrabold font-mono text-rose-400 tabular-nums">
                   {simResult.residual_risk_score}/100 ({simResult.risk_level})
                 </span>
               </div>
-              <p className="text-xs font-semibold text-[#1e293b] leading-relaxed">
-                {simResult.business_narrative}
-              </p>
+              <p className="text-xs text-slate-200 leading-relaxed">{simResult.business_narrative}</p>
             </div>
           )}
         </section>
@@ -160,25 +158,25 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
         <section className="xl:col-span-7 pastel-card pastel-sage p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#059669] text-white uppercase">
+              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 uppercase">
                 Module 5 • ISO/IEC 27001:2022 Annex A
               </span>
-              <h2 className="mt-2 text-xl font-extrabold text-[#141923]">
+              <h2 className="mt-2 text-lg font-extrabold text-slate-50">
                 Live Control Compliance Scorecard
               </h2>
             </div>
             <div className="text-right">
-              <div className="text-4xl font-black text-[#047857] tabular-nums">{pct}%</div>
-              <div className="text-xs font-bold text-[#334155]">
+              <div className="text-4xl font-extrabold font-mono text-emerald-400 tabular-nums">{pct}%</div>
+              <div className="text-xs text-slate-400">
                 {compliance?.compliant_controls ?? 0} Compliant • {compliance?.partial_controls ?? 0} Partial •{' '}
                 {compliance?.non_compliant_controls ?? 0} Non-Compliant
               </div>
             </div>
           </div>
 
-          <div className="h-4 w-full rounded-full bg-white border border-[#93c5a6] overflow-hidden">
+          <div className="h-3 w-full rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
             <div
-              className="h-full rounded-full transition-all bg-[#059669]"
+              className="h-full rounded-full transition-all bg-emerald-400"
               style={{ width: `${Math.max(5, pct)}%` }}
             />
           </div>
@@ -197,23 +195,23 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
               <tbody>
                 {controls.map((c) => (
                   <tr key={c.control_code}>
-                    <th scope="row" className="font-mono font-black text-sm text-[#0891b2]">
+                    <th scope="row" className="font-mono font-bold text-sm text-sky-400">
                       {c.control_code}
                     </th>
                     <td className="text-xs">
-                      <div className="font-extrabold text-[#141923]">{c.title}</div>
-                      <div className="text-[#475569]">{c.domain}</div>
+                      <div className="font-semibold text-slate-100">{c.title}</div>
+                      <div className="text-slate-400">{c.domain}</div>
                     </td>
-                    <td className="font-extrabold text-sm text-center text-[#be123c] tabular-nums">{c.open_findings}</td>
-                    <td className="font-extrabold text-sm text-center text-[#047857] tabular-nums">{c.verified_findings}</td>
+                    <td className="font-bold text-sm text-center text-rose-400 tabular-nums">{c.open_findings}</td>
+                    <td className="font-bold text-sm text-center text-emerald-400 tabular-nums">{c.verified_findings}</td>
                     <td>
                       <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           c.status === 'Compliant'
-                            ? 'bg-[#059669] text-white'
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
                             : c.status === 'Partial'
-                            ? 'bg-[#d97706] text-white'
-                            : 'bg-[#e11d48] text-white'
+                            ? 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
+                            : 'bg-rose-500/15 text-rose-300 border border-rose-500/40'
                         }`}
                       >
                         {c.status} ({c.attainment_pct}%)
@@ -228,7 +226,7 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
       </div>
 
       <section className="pastel-card p-5 space-y-3">
-        <h3 id="risk-register-caption" className="text-lg font-extrabold text-[#141923]">
+        <h3 id="risk-register-caption" className="text-base font-bold text-slate-100">
           Business-Impact Prioritized Risk Register ({risks.length})
         </h3>
         <div tabIndex={0} role="region" aria-labelledby="risk-register-caption" className="table-wrapper">
@@ -247,19 +245,19 @@ export default function RiskComplianceView({ assets, risks, compliance, notify }
                 const st = SEVERITY_STYLES[r.risk_level] || SEVERITY_STYLES.Medium;
                 return (
                   <tr key={r.id}>
-                    <th scope="row" className="text-xs font-extrabold text-[#141923]">
+                    <th scope="row" className="text-xs font-bold text-slate-100">
                       <div>{r.asset_name}</div>
-                      <span className="text-[#7c3aed]">Tier {r.asset_criticality}/5 • {r.vuln_status}</span>
+                      <span className="text-indigo-300 font-medium">Tier {r.asset_criticality}/5 • {r.vuln_status}</span>
                     </th>
-                    <td className="text-xs font-extrabold tabular-nums">
-                      <span className="text-[#64748b] line-through mr-1.5">{r.inherent_risk_score}</span>
-                      <span className={`px-2 py-0.5 rounded-full ${st.pill}`}>{r.residual_risk_score}/100</span>
+                    <td className="text-xs font-bold font-mono tabular-nums">
+                      <span className="text-slate-500 line-through mr-1.5">{r.inherent_risk_score}</span>
+                      <span className={`px-2 py-0.5 rounded ${st.pill}`}>{r.residual_risk_score}/100</span>
                     </td>
-                    <td className="text-xs font-mono font-bold">
+                    <td className="text-xs font-mono text-slate-300">
                       {r.likelihood_score} × {r.impact_score} × {r.exposure_multiplier}
                     </td>
-                    <td className="text-xs font-extrabold text-[#c2410c]">{r.sla_days}d</td>
-                    <td className="text-xs text-[#1e293b] leading-relaxed">{r.business_narrative}</td>
+                    <td className="text-xs font-bold font-mono text-amber-300">{r.sla_days}d</td>
+                    <td className="text-xs text-slate-300 leading-relaxed">{r.business_narrative}</td>
                   </tr>
                 );
               })}

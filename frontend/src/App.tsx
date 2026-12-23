@@ -34,14 +34,14 @@ import type {
   UserProfile,
 } from './types';
 
-const NAV_TABS: Array<{ id: TabId; label: string; badgeColor: string }> = [
-  { id: 'dashboard', label: 'Executive Dashboard', badgeColor: 'bg-[#7c3aed]' },
-  { id: 'assets', label: 'Asset Inventory', badgeColor: 'bg-[#2563eb]' },
-  { id: 'scanner', label: 'Scanner & VAPT', badgeColor: 'bg-[#e11d48]' },
-  { id: 'risk', label: 'Risk & ISO 27001', badgeColor: 'bg-[#059669]' },
-  { id: 'remediation', label: 'Remediation & Audit', badgeColor: 'bg-[#d97706]' },
-  { id: 'ai', label: 'Sarvam AI Copilot', badgeColor: 'bg-[#9333ea]' },
-  { id: 'lab', label: 'Lab, Grafana & PDF', badgeColor: 'bg-[#0891b2]' },
+const NAV_TABS: Array<{ id: TabId; label: string; dotColor: string }> = [
+  { id: 'dashboard', label: 'Executive Dashboard', dotColor: 'bg-sky-400' },
+  { id: 'assets', label: 'Asset Inventory', dotColor: 'bg-blue-400' },
+  { id: 'scanner', label: 'Scanner & VAPT', dotColor: 'bg-rose-400' },
+  { id: 'risk', label: 'Risk & ISO 27001', dotColor: 'bg-emerald-400' },
+  { id: 'remediation', label: 'Remediation & Audit', dotColor: 'bg-amber-400' },
+  { id: 'ai', label: 'Sarvam AI Copilot', dotColor: 'bg-indigo-400' },
+  { id: 'lab', label: 'Lab, Grafana & PDF', dotColor: 'bg-cyan-400' },
 ];
 
 export default function App() {
@@ -110,12 +110,8 @@ export default function App() {
   }, [notify]);
 
   useEffect(() => {
-    apiRequest<AuthConfig>('/auth/config')
-      .then(setAuthConfig)
-      .catch(() => {});
-    if (portalEntered) {
-      refreshAll();
-    }
+    apiRequest<AuthConfig>('/auth/config').then(setAuthConfig).catch(() => {});
+    if (portalEntered) refreshAll();
   }, [portalEntered, refreshAll]);
 
   function openFindingModal(f: Finding) {
@@ -123,12 +119,20 @@ export default function App() {
     setTimeout(() => findingDialogRef.current?.showModal(), 0);
   }
 
+  function handleRoleSwitch(nextRole: RoleName) {
+    clearAuthSession();
+    window.localStorage.setItem('cs_demo_role', nextRole);
+    setUserRole(nextRole);
+    notify(`Switched active RBAC role to '${nextRole.toUpperCase()}'.`, 'info');
+    setTimeout(() => refreshAll(), 50);
+  }
+
   function handleSignOutToGateway() {
     clearAuthSession();
     window.sessionStorage.removeItem('cs_entered');
     setCurrentUser(null);
     setPortalEntered(false);
-    notify('Signed out to CyberSentinel GRC Gateway.', 'info');
+    notify('Signed out to CyberSentinel GRC Command Portal.', 'info');
   }
 
   async function handleGatewayAuthenticated(user: UserProfile) {
@@ -148,18 +152,36 @@ export default function App() {
     await refreshAll();
   }
 
+  async function handleJwtLogin(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      const res = await apiRequest<{ access_token: string; user: UserProfile }>('/auth/login', {
+        method: 'POST',
+        body: JSON.stringify(loginCreds),
+      });
+      setAuthSession(res.access_token, res.user);
+      setUserRole(res.user.role);
+      setCurrentUser(res.user);
+      loginDialogRef.current?.close();
+      notify(`Authenticated via Bearer JWT as ${res.user.full_name} (${res.user.role}).`, 'success');
+      await refreshAll();
+    } catch (err) {
+      notify((err as Error).message, 'error');
+    }
+  }
+
   if (!portalEntered) {
     return (
       <>
         {toast && (
           <div role="status" aria-live="polite" className="fixed top-4 right-4 z-50 max-w-md">
             <div
-              className={`px-4 py-3 rounded-xl font-extrabold text-sm border-2 shadow-lg ${
+              className={`px-4 py-3 rounded-xl font-semibold text-xs border shadow-xl ${
                 toast.tone === 'error'
-                  ? 'bg-[#fdf0f3] text-[#9f1239] border-[#e11d48]'
+                  ? 'bg-rose-950/95 text-rose-200 border-rose-500/50'
                   : toast.tone === 'success'
-                  ? 'bg-[#edf7ef] text-[#065f46] border-[#059669]'
-                  : 'bg-[#ebf3fe] text-[#1e40af] border-[#2563eb]'
+                  ? 'bg-emerald-950/95 text-emerald-200 border-emerald-500/50'
+                  : 'bg-slate-900/95 text-sky-200 border-sky-500/50'
               }`}
             >
               {toast.message}
@@ -176,50 +198,23 @@ export default function App() {
     );
   }
 
-  function handleRoleSwitch(nextRole: RoleName) {
-    clearAuthSession();
-    window.localStorage.setItem('cs_demo_role', nextRole);
-    setUserRole(nextRole);
-    notify(`Switched active RBAC persona to '${nextRole.toUpperCase()}'.`, 'info');
-    setTimeout(() => refreshAll(), 50);
-  }
-
-  async function handleJwtLogin(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      const res = await apiRequest<{ access_token: string; user: UserProfile }>('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify(loginCreds),
-      });
-      setAuthSession(res.access_token, res.user);
-      setUserRole(res.user.role);
-      setCurrentUser(res.user);
-      loginDialogRef.current?.close();
-      notify(`Authenticated via signed Bearer JWT as ${res.user.full_name} (${res.user.role}).`, 'success');
-      await refreshAll();
-    } catch (err) {
-      notify((err as Error).message, 'error');
-    }
-  }
-
   return (
     <div className="min-h-screen w-full overflow-x-clip flex flex-col">
-      <header className="border-b-2 border-[#c6bfa9] bg-[#fffdf8]/90 backdrop-blur-md sticky top-0 z-40 w-full">
-        <div className="h-1.5 w-full ultra-spectrum-bar" aria-hidden="true" />
+      <header className="border-b border-slate-800 bg-[#090d15]/95 backdrop-blur-md sticky top-0 z-40 w-full">
+        <div className="h-[3px] w-full ultra-spectrum-bar" aria-hidden="true" />
         <div className="max-w-[1440px] w-full min-w-0 mx-auto px-3 sm:px-4 md:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div
-              className="w-11 h-11 rounded-2xl shrink-0 flex items-center justify-center font-black text-white text-lg shadow-sm"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #e11d48)' }}
+              className="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-black text-sky-400 text-base bg-slate-900 border border-sky-500/40"
               aria-hidden="true"
             >
               CS
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl md:text-2xl font-black tracking-tight text-[#141923]">
-                CyberSentinel <span className="text-[#7c3aed]">GRC</span>
+              <h1 className="text-lg md:text-xl font-extrabold tracking-tight text-slate-50">
+                CyberSentinel <span className="text-sky-400">GRC</span>
               </h1>
-              <p className="text-xs font-bold text-[#475569] break-words">
+              <p className="text-[11px] font-medium text-slate-400 break-words">
                 React + TypeScript • FastAPI • VAPT • ISO 27001 • Sarvam AI • PostgreSQL &amp; Grafana
               </p>
             </div>
@@ -227,20 +222,20 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-2 max-w-full min-w-0">
             {authConfig?.keycloak && (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#eef2ff] text-[#3730a3] border border-[#a5b4fc]">
+              <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 text-indigo-300 border border-indigo-500/30">
                 Keycloak OIDC ({authConfig.keycloak.realm})
               </span>
             )}
 
-            <div className="flex flex-wrap items-center gap-1.5 bg-[#f4efe2] px-2.5 py-1 rounded-xl border border-[#c6bfa9] max-w-full">
-              <label htmlFor="rbac-role" className="text-xs font-extrabold text-[#334155]">
+            <div className="flex flex-wrap items-center gap-1.5 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-700 max-w-full">
+              <label htmlFor="rbac-role" className="text-xs font-semibold text-slate-400">
                 Role:
               </label>
               <select
                 id="rbac-role"
                 value={userRole}
                 onChange={(e) => handleRoleSwitch(e.target.value as RoleName)}
-                className="bg-white rounded-lg px-2 py-1 text-xs font-extrabold text-[#5b21b6] border border-[#c4b5fd]"
+                className="bg-slate-950 rounded px-2 py-0.5 text-xs font-bold text-sky-300 border border-slate-700"
               >
                 <option value="admin">Admin (CISO)</option>
                 <option value="analyst">Security Analyst</option>
@@ -252,14 +247,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => loginDialogRef.current?.showModal()}
-              className="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#141923] text-white hover:bg-[#293245]"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-100 border border-slate-700 hover:bg-slate-700"
             >
               {currentUser ? `${currentUser.username} • Auth` : 'JWT Login'}
             </button>
             <button
               type="button"
               onClick={handleSignOutToGateway}
-              className="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#fdf0f3] text-[#be123c] border border-[#e9a3b6] hover:bg-[#fbe2e8]"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/10 text-rose-300 border border-rose-500/35 hover:bg-rose-500/20"
             >
               Login Portal
             </button>
@@ -267,7 +262,7 @@ export default function App() {
         </div>
 
         <nav aria-label="Primary" className="max-w-[1440px] mx-auto px-4 md:px-6 pb-2.5 overflow-x-auto">
-          <div className="flex items-center gap-2 min-w-max">
+          <div className="flex items-center gap-1.5 min-w-max">
             {NAV_TABS.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -276,13 +271,13 @@ export default function App() {
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative px-3.5 py-2 rounded-xl text-xs md:text-sm font-extrabold transition flex items-center gap-2 ${
+                  className={`relative px-3.5 py-2 rounded-lg text-xs md:text-sm font-semibold transition flex items-center gap-2 ${
                     active
-                      ? 'bg-[#fffdf8] text-[#141923] border-2 border-[#7c3aed] shadow-sm'
-                      : 'bg-[#f3eee1] text-[#334155] border border-[#d6d0c0] hover:bg-[#ebe4d2]'
+                      ? 'bg-slate-800/90 text-slate-50 border border-sky-400/60 shadow-sm'
+                      : 'bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200 hover:border-slate-700'
                   }`}
                 >
-                  <span className={`w-2.5 h-2.5 rounded-full ${tab.badgeColor}`} aria-hidden="true" />
+                  <span className={`w-2 h-2 rounded-full ${tab.dotColor}`} aria-hidden="true" />
                   {tab.label}
                 </button>
               );
@@ -294,12 +289,12 @@ export default function App() {
       {toast && (
         <div role="status" aria-live="polite" className="max-w-[1440px] w-full mx-auto px-4 md:px-6 pt-4">
           <div
-            className={`px-4 py-3 rounded-xl font-extrabold text-sm border-2 shadow-sm ${
+            className={`px-4 py-2.5 rounded-lg font-semibold text-xs border ${
               toast.tone === 'error'
-                ? 'bg-[#fdf0f3] text-[#9f1239] border-[#e11d48]'
+                ? 'bg-rose-950/70 text-rose-200 border-rose-500/50'
                 : toast.tone === 'success'
-                ? 'bg-[#edf7ef] text-[#065f46] border-[#059669]'
-                : 'bg-[#ebf3fe] text-[#1e40af] border-[#2563eb]'
+                ? 'bg-emerald-950/70 text-emerald-200 border-emerald-500/50'
+                : 'bg-slate-900 text-sky-200 border-sky-500/50'
             }`}
           >
             {toast.message}
@@ -356,62 +351,62 @@ export default function App() {
               <div>
                 <div className="flex flex-wrap gap-2 mb-1.5">
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                    className={`px-2.5 py-0.5 rounded text-xs font-bold ${
                       (SEVERITY_STYLES[selectedFinding.severity] || SEVERITY_STYLES.Medium).pill
                     }`}
                   >
                     {selectedFinding.severity} (CVSS {selectedFinding.cvss_score})
                   </span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                    className={`px-2.5 py-0.5 rounded text-xs font-bold ${
                       provenanceBadge(selectedFinding.evidence_type).cls
                     }`}
                   >
                     {provenanceBadge(selectedFinding.evidence_type).label}
                   </span>
                 </div>
-                <h2 id="finding-modal-title" className="text-xl font-black text-[#141923]">
+                <h2 id="finding-modal-title" className="text-lg font-extrabold text-slate-50">
                   {selectedFinding.title}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => findingDialogRef.current?.close()}
-                className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#fee2e2] text-[#991b1b]"
+                className="px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
               >
                 Close
               </button>
             </div>
 
-            <div className="pastel-card pastel-lavender p-4">
-              <div className="text-xs font-extrabold uppercase text-[#6d28d9] mb-1">
+            <div className="p-4 rounded-xl bg-slate-900 border border-indigo-500/35">
+              <div className="text-[11px] font-bold uppercase text-indigo-300 mb-1">
                 Organizational Business Risk Statement
               </div>
-              <p className="text-sm font-bold text-[#141923]">{selectedFinding.business_narrative}</p>
+              <p className="text-sm font-medium text-slate-100 leading-relaxed">{selectedFinding.business_narrative}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-[#faf6ec] border border-[#c6bfa9]">
-                <div className="font-bold text-[#475569]">Affected Asset</div>
-                <div className="font-extrabold text-sm text-[#141923]">{selectedFinding.asset_name}</div>
-                <div className="text-[#6d28d9] font-bold">
+              <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="text-slate-400 font-semibold">Affected Asset</div>
+                <div className="font-bold text-sm text-slate-100 mt-0.5">{selectedFinding.asset_name}</div>
+                <div className="text-sky-400 font-semibold mt-0.5">
                   Criticality {selectedFinding.asset_criticality}/5 • {selectedFinding.asset_exposure}
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-[#faf6ec] border border-[#c6bfa9]">
-                <div className="font-bold text-[#475569]">Risk Formula Breakdown</div>
-                <div className="font-extrabold text-sm text-[#e11d48] tabular-nums">
+              <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="text-slate-400 font-semibold">Risk Formula Breakdown</div>
+                <div className="font-bold text-sm text-rose-400 tabular-nums mt-0.5">
                   Inherent {selectedFinding.inherent_risk_score} -&gt; Residual {selectedFinding.residual_risk_score}
                 </div>
-                <div className="font-mono text-[#334155]">
+                <div className="font-mono text-slate-300 mt-0.5">
                   L {selectedFinding.likelihood_score} × I {selectedFinding.impact_score}
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-[#faf6ec] border border-[#c6bfa9]">
-                <div className="font-bold text-[#475569]">Mapped ISO 27001 Controls</div>
+              <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="text-slate-400 font-semibold">Mapped ISO 27001 Controls</div>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {selectedFinding.control_details?.map((cd) => (
-                    <span key={cd.code} className="px-2 py-0.5 rounded bg-[#cffafe] text-[#0e7490] font-extrabold">
+                    <span key={cd.code} className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">
                       {cd.code} {cd.title}
                     </span>
                   ))}
@@ -419,8 +414,8 @@ export default function App() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#1e293b] text-[#f8fafc] font-mono text-xs overflow-x-auto">
-              <div className="text-[#38bdf8] font-bold mb-1">Captured Raw Scan / VAPT Evidence:</div>
+            <div className="p-3 rounded-lg bg-black/60 border border-slate-800 text-slate-200 font-mono text-xs overflow-x-auto">
+              <div className="text-sky-400 font-bold mb-1">Captured Raw Scan / VAPT Evidence:</div>
               <pre className="whitespace-pre-wrap m-0">{selectedFinding.raw_evidence || selectedFinding.description}</pre>
             </div>
           </div>
@@ -430,37 +425,37 @@ export default function App() {
       <dialog ref={loginDialogRef} className="grc-dialog" aria-labelledby="login-modal-title">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 id="login-modal-title" className="text-xl font-black text-[#141923]">
-              Authenticate Session (Local JWT / Keycloak OIDC Config)
+            <h2 id="login-modal-title" className="text-lg font-extrabold text-slate-50">
+              Authenticate Session (Local JWT / Keycloak OIDC)
             </h2>
             <button
               type="button"
               onClick={() => loginDialogRef.current?.close()}
-              className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#fee2e2] text-[#991b1b]"
+              className="px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700"
             >
               Close
             </button>
           </div>
-          <p className="text-xs font-semibold text-[#475569]">
-            Demo local credentials: <code className="font-mono bg-[#f4efe2] px-1 rounded">admin / Admin@123!</code>,{' '}
-            <code className="font-mono bg-[#f4efe2] px-1 rounded">analyst / Analyst@123!</code>,{' '}
-            <code className="font-mono bg-[#f4efe2] px-1 rounded">auditor / Auditor@123!</code>,{' '}
-            <code className="font-mono bg-[#f4efe2] px-1 rounded">owner / Owner@123!</code>.
+          <p className="text-xs text-slate-400">
+            Demo local credentials: <code className="font-mono text-sky-300">admin / Admin@123!</code>,{' '}
+            <code className="font-mono text-sky-300">analyst / Analyst@123!</code>,{' '}
+            <code className="font-mono text-sky-300">auditor / Auditor@123!</code>,{' '}
+            <code className="font-mono text-sky-300">owner / Owner@123!</code>.
           </p>
           <form onSubmit={handleJwtLogin} className="space-y-3">
             <div>
-              <label htmlFor="login-user" className="block text-xs font-extrabold mb-1">
+              <label htmlFor="login-user" className="block text-xs font-semibold text-slate-300 mb-1">
                 Username
               </label>
               <input
                 id="login-user"
                 value={loginCreds.username}
                 onChange={(e) => setLoginCreds({ ...loginCreds, username: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border-2 border-[#c6bfa9]"
+                className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100"
               />
             </div>
             <div>
-              <label htmlFor="login-pass" className="block text-xs font-extrabold mb-1">
+              <label htmlFor="login-pass" className="block text-xs font-semibold text-slate-300 mb-1">
                 Password
               </label>
               <input
@@ -468,10 +463,10 @@ export default function App() {
                 type="password"
                 value={loginCreds.password}
                 onChange={(e) => setLoginCreds({ ...loginCreds, password: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border-2 border-[#c6bfa9]"
+                className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100"
               />
             </div>
-            <button type="submit" className="w-full py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#7c3aed]">
+            <button type="submit" className="w-full py-2.5 rounded-lg font-bold text-sm text-slate-950 bg-sky-400 hover:bg-sky-300">
               Sign In with Signed Bearer JWT
             </button>
           </form>

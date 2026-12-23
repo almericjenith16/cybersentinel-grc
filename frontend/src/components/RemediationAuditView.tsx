@@ -72,18 +72,18 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
       <section className="pastel-card pastel-cream p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#d97706] text-white uppercase">
+            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 uppercase">
               Module 6 • Remediation &amp; Fix Verification
             </span>
-            <h2 className="mt-2 text-xl font-extrabold text-[#141923]">
+            <h2 className="mt-2 text-lg font-extrabold text-slate-50">
               Active Remediation Tasks ({remediations.length})
             </h2>
-            <p className="text-xs font-semibold text-[#475569]">
-              Verifying a fix automatically slashes asset residual risk, records SHA-256 evidence, and boosts ISO 27001 compliance.
+            <p className="text-xs text-slate-400">
+              Verifying a fix cuts residual risk, records SHA-256 evidence, and raises live ISO 27001 compliance.
             </p>
           </div>
-          <span className="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-white border border-[#dfc17e]">
-            Active Role: <strong className="text-[#7c3aed] uppercase">{userRole}</strong>{' '}
+          <span className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300">
+            Role: <strong className="text-sky-400 uppercase">{userRole}</strong>{' '}
             {userRole === 'owner' ? '(Can mark Fixed; Auditor/Admin verifies)' : '(Can verify fixes)'}
           </span>
         </div>
@@ -105,18 +105,18 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                 return (
                   <tr key={t.id}>
                     <th scope="row" className="text-xs">
-                      <div className="font-extrabold text-sm text-[#141923]">{t.title}</div>
-                      <div className="text-[#475569] mt-0.5">{t.fix_action_plan}</div>
+                      <div className="font-semibold text-sm text-slate-100">{t.title}</div>
+                      <div className="text-slate-400 mt-0.5">{t.fix_action_plan}</div>
                     </th>
-                    <td className="text-xs font-bold">
-                      <div>{t.assigned_to}</div>
-                      <span className={`inline-block mt-1 px-2 py-0.5 rounded-full ${st.pill}`}>{t.priority}</span>
-                      <div className="mt-1 font-mono text-[#c2410c]">Due {t.due_date}</div>
+                    <td className="text-xs font-semibold">
+                      <div className="text-slate-200">{t.assigned_to}</div>
+                      <span className={`inline-block mt-1 px-2 py-0.5 rounded ${st.pill}`}>{t.priority}</span>
+                      <div className="mt-1 font-mono text-amber-300">Due {t.due_date}</div>
                     </td>
                     <td>
                       <div className="flex flex-wrap gap-1">
                         {t.control_codes.map((c) => (
-                          <span key={c} className="px-2 py-0.5 rounded-md text-xs font-extrabold bg-[#cffafe] text-[#0e7490]">
+                          <span key={c} className="px-2 py-0.5 rounded text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono">
                             {c}
                           </span>
                         ))}
@@ -124,12 +124,12 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                     </td>
                     <td>
                       <span
-                        className={`px-2.5 py-1 rounded-full text-xs font-extrabold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           t.status === 'Verified'
-                            ? 'bg-[#059669] text-white'
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
                             : t.status === 'Fixed'
-                            ? 'bg-[#2563eb] text-white'
-                            : 'bg-[#fff3cd] text-[#92400e] border border-[#f59e0b]'
+                            ? 'bg-sky-500/15 text-sky-300 border border-sky-500/40'
+                            : 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
                         }`}
                       >
                         {t.status}
@@ -137,7 +137,7 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                     </td>
                     <td className="min-w-[260px] space-y-2">
                       {t.status === 'Verified' ? (
-                        <div className="text-xs font-semibold text-[#047857]">
+                        <div className="text-xs font-medium text-emerald-300">
                           ✓ Verified by <strong>{t.verified_by}</strong>: {t.verification_notes}
                         </div>
                       ) : (
@@ -147,14 +147,14 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                             placeholder="Fix / patch verification notes..."
                             value={notesById[t.id] || ''}
                             onChange={(e) => setNotesById({ ...notesById, [t.id]: e.target.value })}
-                            className="w-full px-2.5 py-1 rounded-lg border border-[#c6bfa9] bg-white text-xs"
+                            className="w-full px-2.5 py-1 rounded border border-slate-700 bg-slate-950 text-slate-100 text-xs"
                           />
                           <div className="flex flex-wrap gap-1.5">
                             <button
                               type="button"
                               disabled={busyId === t.id}
                               onClick={() => transitionTask(t, 'In Progress')}
-                              className="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#e0f2fe] text-[#0369a1]"
+                              className="px-2 py-1 rounded text-[11px] font-bold bg-slate-800 text-sky-300 border border-slate-700"
                             >
                               In Progress
                             </button>
@@ -162,7 +162,7 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                               type="button"
                               disabled={busyId === t.id}
                               onClick={() => transitionTask(t, 'Fixed')}
-                              className="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#2563eb] text-white"
+                              className="px-2 py-1 rounded text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-500/40"
                             >
                               Mark Fixed
                             </button>
@@ -170,7 +170,7 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                               type="button"
                               disabled={busyId === t.id || userRole === 'owner'}
                               onClick={() => transitionTask(t, 'Verified')}
-                              className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#059669] text-white disabled:opacity-40"
+                              className="px-2.5 py-1 rounded text-[11px] font-bold bg-emerald-400 text-slate-950 disabled:opacity-40"
                             >
                               Verify &amp; Close Risk
                             </button>
@@ -189,38 +189,38 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         <section className="xl:col-span-6 pastel-card pastel-sky p-5 space-y-4">
           <div>
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#0891b2] text-white uppercase">
+            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/40 uppercase">
               Module 7 • Audit Evidence Vault (SHA-256)
             </span>
-            <h3 className="mt-2 text-lg font-extrabold text-[#141923]">Cryptographic Audit Artifacts ({evidence.length})</h3>
+            <h3 className="mt-2 text-base font-bold text-slate-100">Cryptographic Audit Artifacts ({evidence.length})</h3>
           </div>
 
-          <form onSubmit={addManualEvidence} className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-white/80 p-3 rounded-xl border border-[#98bdf0]">
+          <form onSubmit={addManualEvidence} className="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-950/70 p-3 rounded-lg border border-slate-800">
             <input
               aria-label="ISO Control Code"
               value={manualEv.control_code}
               onChange={(e) => setManualEv({ ...manualEv, control_code: e.target.value })}
-              className="px-2.5 py-1.5 rounded-lg border border-[#98bdf0] text-xs font-mono font-bold"
+              className="px-2.5 py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-100 text-xs font-mono font-bold"
               placeholder="A.8.8"
             />
             <input
               aria-label="Artifact Name"
               value={manualEv.artifact_name}
               onChange={(e) => setManualEv({ ...manualEv, artifact_name: e.target.value })}
-              className="px-2.5 py-1.5 rounded-lg border border-[#98bdf0] text-xs font-bold"
+              className="px-2.5 py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-100 text-xs font-semibold"
               placeholder="Artifact filename"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#0891b2] text-white hover:bg-[#0e7490]"
+              className="px-3 py-1.5 rounded text-xs font-bold bg-sky-400 text-slate-950 hover:bg-sky-300"
             >
-              + Store Evidence SHA-256
+              + Store SHA-256
             </button>
             <input
               aria-label="Evidence Summary"
               value={manualEv.artifact_summary}
               onChange={(e) => setManualEv({ ...manualEv, artifact_summary: e.target.value })}
-              className="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-[#98bdf0] text-xs"
+              className="sm:col-span-3 px-2.5 py-1.5 rounded border border-slate-700 bg-slate-900 text-slate-200 text-xs"
               placeholder="Evidence notes / command output"
             />
           </form>
@@ -238,12 +238,12 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                 {evidence.map((ev) => (
                   <tr key={ev.id}>
                     <th scope="row" className="text-xs">
-                      <div className="font-extrabold text-[#141923]">{ev.artifact_name}</div>
-                      <span className="text-[#0891b2] font-mono">{ev.control_code}</span> • {ev.uploaded_by}
-                      <div className="text-[#475569] mt-0.5">{ev.artifact_summary}</div>
+                      <div className="font-bold text-slate-100">{ev.artifact_name}</div>
+                      <span className="text-sky-400 font-mono">{ev.control_code}</span> • {ev.uploaded_by}
+                      <div className="text-slate-400 mt-0.5">{ev.artifact_summary}</div>
                     </th>
-                    <td className="font-mono text-[11px] font-bold text-[#5b21b6]">{ev.sha256_hash.slice(0, 22)}...</td>
-                    <td className="text-[11px] font-extrabold text-[#047857]">{ev.evidence_origin}</td>
+                    <td className="font-mono text-[11px] font-bold text-indigo-300">{ev.sha256_hash.slice(0, 22)}...</td>
+                    <td className="text-[11px] font-bold text-emerald-300">{ev.evidence_origin}</td>
                   </tr>
                 ))}
               </tbody>
@@ -253,10 +253,10 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
 
         <section className="xl:col-span-6 pastel-card p-5 space-y-4">
           <div>
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#7c3aed] text-white uppercase">
+            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 uppercase">
               Tamper-Evident Chained Audit Log
             </span>
-            <h3 className="mt-2 text-lg font-extrabold text-[#141923]">Immutable Governance History ({auditLogs.length})</h3>
+            <h3 className="mt-2 text-base font-bold text-slate-100">Immutable Governance History ({auditLogs.length})</h3>
           </div>
           <div tabIndex={0} role="region" aria-label="Audit Trail Table" className="table-wrapper max-h-[380px]">
             <table>
@@ -271,13 +271,13 @@ export default function RemediationAuditView({ remediations, evidence, auditLogs
                 {auditLogs.map((l) => (
                   <tr key={l.id}>
                     <th scope="row" className="text-xs">
-                      <div className="font-extrabold text-[#7c3aed]">{l.action}</div>
-                      <div className="text-[#334155]">
+                      <div className="font-bold text-sky-400">{l.action}</div>
+                      <div className="text-slate-400">
                         {l.actor} ({l.actor_role})
                       </div>
                     </th>
-                    <td className="text-xs text-[#1e293b]">{l.details}</td>
-                    <td className="font-mono text-[11px] text-[#475569]">{l.entry_hash.slice(0, 14)}...</td>
+                    <td className="text-xs text-slate-300">{l.details}</td>
+                    <td className="font-mono text-[11px] text-slate-400">{l.entry_hash.slice(0, 14)}...</td>
                   </tr>
                 ))}
               </tbody>

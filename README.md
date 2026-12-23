@@ -10,9 +10,9 @@
 
 ---
 
-## Visual Aesthetic: Natural Pastel Canvas + Ultracolored Dominant Data
-- **Background & Surfaces:** Soft sunlit porcelain/oat (`#f7f3ea`), sage mint (`#edf7ef`), warm cream (`#fdf5e4`), misty lavender (`#f3effd`), and blush rose (`#fdf0f3`) panels with >= 4.5:1 charcoal ink typography (`#141923`).
-- **Dominant Telemetry Accents:** High-saturation severity & GRC indicators (`#e11d48` Critical, `#ea580c` High, `#d97706` Medium, `#059669` Compliant/Verified, `#7c3aed` GRC Core, `#0891b2` ISO 27001) so risk scores, severity charts, and control gaps dominate every screen.
+## Visual Aesthetic: Obsidian Dark Enterprise Console
+- **Obsidian Surface Hierarchy:** Deep slate canvas (`#070a10`), graphite elevated panels (`#0d121b` / `#111827`), hairline structural borders (`#1e293b`), native `color-scheme: dark`, and >= 4.5:1 off-white ink (`#f1f5f9`).
+- **Precision Telemetry Accents:** Translucent security posture badges & crisp numeric telemetry in Cyan (`#38bdf8`), Emerald (`#10b981`), Crimson (`#f43f5e`), Amber (`#fbbf24`), and Indigo (`#818cf8`) with WCAG-compliant labels and icons.
 
 ---
 

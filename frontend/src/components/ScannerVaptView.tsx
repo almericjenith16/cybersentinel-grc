@@ -108,34 +108,34 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <section className="pastel-card pastel-sage p-5 space-y-3">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#059669] text-white uppercase">
+          <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 uppercase">
             Live Actual Scan Evidence
           </span>
-          <h2 className="text-lg font-extrabold text-[#141923]">Run Live Local Authorized Probe</h2>
-          <p className="text-xs font-semibold text-[#334155]">
+          <h2 className="text-lg font-extrabold text-slate-50">Run Live Local Authorized Probe</h2>
+          <p className="text-xs text-slate-400">
             Runs real passive HTTP header, debug exposure &amp; localhost TCP socket inspection against{' '}
-            <code className="font-mono bg-white px-1.5 py-0.5 rounded">lab/vuln_demo_app.py</code>.
+            <code className="font-mono text-emerald-300 bg-slate-950 px-1.5 py-0.5 rounded">lab/vuln_demo_app.py</code>.
           </p>
           <div>
-            <label htmlFor="live-url" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+            <label htmlFor="live-url" className="block text-xs font-semibold text-slate-300 mb-1">
               Authorized Localhost URL
             </label>
             <input
               id="live-url"
               value={liveTarget}
               onChange={(e) => setLiveTarget(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border-2 border-[#86c9a0] bg-white text-sm font-mono font-bold"
+              className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-sm font-mono"
             />
           </div>
           <div>
-            <label htmlFor="live-asset" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+            <label htmlFor="live-asset" className="block text-xs font-semibold text-slate-300 mb-1">
               Bind Evidence to Asset
             </label>
             <select
               id="live-asset"
               value={liveAssetId}
               onChange={(e) => setLiveAssetId(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border-2 border-[#86c9a0] bg-white text-sm font-semibold"
+              className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-sm"
             >
               <option value="">Auto-select SentinelPay Test Web App</option>
               {assets.map((a) => (
@@ -149,31 +149,31 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
             type="button"
             disabled={!canModify || busy}
             onClick={runLiveLocalScan}
-            className="w-full py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#059669] hover:bg-[#047857] disabled:opacity-50"
+            className="w-full py-2.5 rounded-lg font-bold text-sm text-slate-950 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50"
           >
             {busy ? 'Scanning Target...' : 'Execute Live HTTP + TCP Probe'}
           </button>
         </section>
 
         <section className="pastel-card pastel-cream p-5 space-y-3">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#ea580c] text-white uppercase">
+          <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 uppercase">
             Real Scanner Feed Parsers
           </span>
-          <h2 className="text-lg font-extrabold text-[#141923]">Import Nmap / Greenbone / ZAP Output</h2>
-          <p className="text-xs font-semibold text-[#334155]">
-            Ingest exported <code className="font-mono bg-white px-1 rounded">nmap -oX</code> XML, Greenbone GMP XML, or OWASP ZAP JSON/XML.
+          <h2 className="text-lg font-extrabold text-slate-50">Import Nmap / Greenbone / ZAP Output</h2>
+          <p className="text-xs text-slate-400">
+            Ingest exported <code className="font-mono text-amber-300 bg-slate-950 px-1 rounded">nmap -oX</code> XML, Greenbone GMP XML, or OWASP ZAP JSON/XML.
           </p>
           <form onSubmit={handleUploadReport} className="space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label htmlFor="scanner-kind" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+                <label htmlFor="scanner-kind" className="block text-xs font-semibold text-slate-300 mb-1">
                   Scanner Format
                 </label>
                 <select
                   id="scanner-kind"
                   value={scannerType}
                   onChange={(e) => setScannerType(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-xl border-2 border-[#dfc17e] bg-white text-xs font-bold"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-semibold"
                 >
                   <option value="nmap_xml">Nmap XML (-oX)</option>
                   <option value="greenbone_xml">Greenbone GMP XML</option>
@@ -182,14 +182,14 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 </select>
               </div>
               <div>
-                <label htmlFor="upload-asset" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+                <label htmlFor="upload-asset" className="block text-xs font-semibold text-slate-300 mb-1">
                   Target Asset
                 </label>
                 <select
                   id="upload-asset"
                   value={uploadAssetId || (assets[0]?.id ? String(assets[0].id) : '')}
                   onChange={(e) => setUploadAssetId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-xl border-2 border-[#dfc17e] bg-white text-xs font-bold"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-semibold"
                 >
                   {assets.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -200,7 +200,7 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
               </div>
             </div>
             <div>
-              <label htmlFor="scan-file" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+              <label htmlFor="scan-file" className="block text-xs font-semibold text-slate-300 mb-1">
                 Report File (.xml / .json)
               </label>
               <input
@@ -208,13 +208,13 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 type="file"
                 accept=".xml,.json"
                 onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
-                className="w-full text-xs bg-white p-1.5 rounded-xl border border-[#dfc17e]"
+                className="w-full text-xs text-slate-300 bg-slate-950 p-1.5 rounded-lg border border-slate-700"
               />
             </div>
             <button
               type="submit"
               disabled={!canModify || busy}
-              className="w-full py-2.5 rounded-xl font-extrabold text-sm text-white bg-[#ea580c] hover:bg-[#c2410c] disabled:opacity-50"
+              className="w-full py-2.5 rounded-lg font-bold text-sm text-slate-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-50"
             >
               Parse &amp; Correlate Scanner Report
             </button>
@@ -222,13 +222,13 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
         </section>
 
         <section className="pastel-card pastel-lavender p-5 space-y-3">
-          <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#7c3aed] text-white uppercase">
+          <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 uppercase">
             Module 3 • VAPT Management
           </span>
-          <h2 className="text-lg font-extrabold text-[#141923]">Log Penetration Test Finding</h2>
+          <h2 className="text-lg font-extrabold text-slate-50">Log Penetration Test Finding</h2>
           <form onSubmit={handleVaptSubmit} className="space-y-2">
             <div>
-              <label htmlFor="vapt-title" className="block text-xs font-extrabold text-[#1e293b] mb-1">
+              <label htmlFor="vapt-title" className="block text-xs font-semibold text-slate-300 mb-1">
                 VAPT Finding Title
               </label>
               <input
@@ -237,7 +237,7 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 placeholder="e.g. Stored XSS in Admin Audit Notes"
                 value={vaptForm.title}
                 onChange={(e) => setVaptForm({ ...vaptForm, title: e.target.value })}
-                className="w-full px-3 py-1.5 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-semibold"
+                className="w-full px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs"
               />
             </div>
             <div className="grid grid-cols-3 gap-2">
@@ -245,7 +245,7 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 aria-label="Target Asset for VAPT"
                 value={vaptForm.asset_id || (assets[0]?.id ? String(assets[0].id) : '')}
                 onChange={(e) => setVaptForm({ ...vaptForm, asset_id: e.target.value })}
-                className="px-2 py-1.5 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-bold"
+                className="px-2 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-semibold"
               >
                 {assets.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -257,7 +257,7 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 aria-label="VAPT Severity"
                 value={vaptForm.severity}
                 onChange={(e) => setVaptForm({ ...vaptForm, severity: e.target.value })}
-                className="px-2 py-1.5 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-bold"
+                className="px-2 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-semibold"
               >
                 <option value="Critical">Critical</option>
                 <option value="High">High</option>
@@ -272,7 +272,7 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 max="10"
                 value={vaptForm.cvss_score}
                 onChange={(e) => setVaptForm({ ...vaptForm, cvss_score: Number(e.target.value) })}
-                className="px-2 py-1.5 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-bold"
+                className="px-2 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs font-mono font-bold"
               />
             </div>
             <textarea
@@ -282,12 +282,12 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
               placeholder="Description & Proof-of-Concept reproduction steps..."
               value={vaptForm.description}
               onChange={(e) => setVaptForm({ ...vaptForm, description: e.target.value, poc_steps: e.target.value })}
-              className="w-full px-3 py-1.5 rounded-xl border-2 border-[#b7a2f1] bg-white text-xs font-semibold"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-slate-100 text-xs"
             />
             <button
               type="submit"
               disabled={!canModify || busy}
-              className="w-full py-2 rounded-xl font-extrabold text-sm text-white bg-[#7c3aed] hover:bg-[#6d28d9] disabled:opacity-50"
+              className="w-full py-2 rounded-lg font-bold text-sm text-slate-950 bg-indigo-400 hover:bg-indigo-300 disabled:opacity-50"
             >
               Submit VAPT Finding
             </button>
@@ -297,10 +297,10 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
 
       <section className="pastel-card p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 id="vuln-ledger-caption" className="text-lg font-extrabold text-[#141923]">
+          <h3 id="vuln-ledger-caption" className="text-base font-bold text-slate-100">
             Unified Vulnerability &amp; VAPT Register ({findings.length})
           </h3>
-          <span className="text-xs font-bold text-[#475569]">
+          <span className="text-xs font-semibold text-slate-400">
             {scans.length} scan ingestion jobs executed
           </span>
         </div>
@@ -326,36 +326,36 @@ export default function ScannerVaptView({ assets, scans, findings, userRole, onR
                 const pv = provenanceBadge(f.evidence_type);
                 return (
                   <tr key={f.id}>
-                    <td className="font-mono text-xs font-bold">#{f.id}</td>
-                    <th scope="row" className="text-xs font-bold text-[#141923]">
+                    <td className="font-mono text-xs font-bold text-slate-400">#{f.id}</td>
+                    <th scope="row" className="text-xs font-bold text-slate-100">
                       <div>{f.asset_name}</div>
-                      <div className="font-mono text-[#0891b2]">{f.port_or_endpoint}</div>
+                      <div className="font-mono text-sky-400 mt-0.5">{f.port_or_endpoint}</div>
                     </th>
                     <td className="text-xs">
-                      <div className="font-extrabold text-sm text-[#141923]">{f.title}</div>
-                      <div className="text-[#475569] mt-0.5">
+                      <div className="font-semibold text-sm text-slate-100">{f.title}</div>
+                      <div className="text-slate-400 mt-0.5">
                         {f.finding_kind} • {f.scanner_source} • {f.cve_or_cwe}
                       </div>
                     </td>
                     <td>
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-extrabold ${st.pill}`}>
+                      <span className={`px-2 py-0.5 rounded text-xs font-bold ${st.pill}`}>
                         {st.icon} {f.severity} ({f.cvss_score})
                       </span>
                     </td>
-                    <td className="font-black text-base tabular-nums" style={{ color: st.bar }}>
+                    <td className="font-extrabold font-mono text-sm tabular-nums" style={{ color: st.bar }}>
                       {f.residual_risk_score}
                     </td>
                     <td>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${pv.cls}`}>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${pv.cls}`}>
                         {pv.label}
                       </span>
                     </td>
-                    <td className="text-xs font-extrabold">{f.status}</td>
+                    <td className="text-xs font-bold text-slate-200">{f.status}</td>
                     <td>
                       <button
                         type="button"
                         onClick={() => onInspectFinding(f)}
-                        className="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#e0f2fe] text-[#0369a1] hover:bg-[#bae6fd]"
+                        className="px-2.5 py-1 rounded text-xs font-bold bg-slate-800 text-sky-300 border border-slate-700 hover:bg-slate-700"
                       >
                         Details
                       </button>

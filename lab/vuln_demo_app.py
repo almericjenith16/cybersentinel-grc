@@ -26,7 +26,7 @@ def index(response: Response):
     return """
     <html>
       <head><title>SentinelPay Test Portal (Authorized Local Lab Target)</title></head>
-      <body style="font-family: sans-serif; padding: 2rem; background: #fffbf2; color: #1e293b;">
+      <body style="font-family: sans-serif; padding: 2rem; background: #070a10; color: #e2e8f0;">
         <h1>SentinelPay Local Vulnerability Test Application</h1>
         <p>This intentionally vulnerable localhost application runs for authorized CyberSentinel GRC passive HTTP &amp; TCP scanning.</p>
         <ul>
