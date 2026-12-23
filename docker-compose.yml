@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cybersentinel-postgres
+    environment:
+      POSTGRES_DB: cybersentinel_grc
+      POSTGRES_USER: cybersentinel
+      POSTGRES_PASSWORD: cybersentinel_dev_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cybersentinel -d cybersentinel_grc"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: cybersentinel-keycloak
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./deploy/keycloak:/opt/keycloak/data/import:ro
+
+  vuln-lab-target:
+    build: .
+    container_name: cybersentinel-vuln-lab
+    command: uvicorn lab.vuln_demo_app:vuln_app --host 0.0.0.0 --port 8099
+    ports:
+      - "8099:8099"
+
+  cybersentinel-grc:
+    build: .
+    container_name: cybersentinel-grc-core
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://cybersentinel:cybersentinel_dev_pass@postgres:5432/cybersentinel_grc
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: cybersentinel
+      KEYCLOAK_CLIENT_ID: cybersentinel-web
+      CYBERSENTINEL_LAB_TARGET: http://vuln-lab-target:8099
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    ports:
+      - "8000:8000"
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: cybersentinel-grafana
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-CyberSentinel@Grafana2026!}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  pg_data:

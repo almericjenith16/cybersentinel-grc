@@ -1,0 +1,38 @@
+{
+  "realm": "cybersentinel",
+  "enabled": true,
+  "displayName": "CyberSentinel GRC Enterprise IAM",
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "CISO / Platform Administrator" },
+      { "name": "analyst", "description": "Security & VAPT Operations Analyst" },
+      { "name": "auditor", "description": "ISO/IEC 27001 Lead Auditor" },
+      { "name": "owner", "description": "Infrastructure & Application Asset Owner" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "cybersentinel-web",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": ["http://localhost:8000/*", "http://localhost:5173/*"],
+      "webOrigins": ["+"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@cybersentinel.local",
+      "credentials": [{ "type": "password", "value": "Admin@123!", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "analyst",
+      "enabled": true,
+      "email": "analyst@cybersentinel.local",
+      "credentials": [{ "type": "password", "value": "Analyst@123!", "temporary": false }],
+      "realmRoles": ["analyst"]
+    }
+  ]
+}

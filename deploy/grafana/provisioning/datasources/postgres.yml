@@ -1,0 +1,16 @@
+apiVersion: 1
+
+datasources:
+  - name: CyberSentinel-PostgreSQL
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: cybersentinel
+    secureJsonData:
+      password: cybersentinel_dev_pass
+    jsonData:
+      database: cybersentinel_grc
+      sslmode: disable
+      postgresVersion: 1600
+    isDefault: true
+    editable: true

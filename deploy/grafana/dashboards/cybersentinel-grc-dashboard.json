@@ -1,0 +1,41 @@
+{
+  "title": "CyberSentinel GRC — Executive Risk & ISO 27001 Telemetry",
+  "uid": "cybersentinel-grc-v1",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Registered Enterprise Assets",
+      "datasource": { "type": "postgres", "uid": "CyberSentinel-PostgreSQL" },
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 5 },
+      "targets": [{ "rawSql": "SELECT COUNT(*) AS assets FROM assets;", "format": "table" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Critical Open Vulnerabilities",
+      "datasource": { "type": "postgres", "uid": "CyberSentinel-PostgreSQL" },
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 5 },
+      "targets": [{ "rawSql": "SELECT COUNT(*) AS critical_open FROM vulnerabilities WHERE severity='Critical' AND status NOT IN ('Verified','False Positive');", "format": "table" }]
+    },
+    {
+      "id": 3,
+      "type": "barchart",
+      "title": "Asset Organizational Risk Scores",
+      "datasource": { "type": "postgres", "uid": "CyberSentinel-PostgreSQL" },
+      "gridPos": { "x": 0, "y": 5, "w": 12, "h": 8 },
+      "targets": [{ "rawSql": "SELECT a.name AS asset, COALESCE(MAX(r.residual_risk_score), 8.0) AS risk_score FROM assets a LEFT JOIN risk_assessments r ON r.asset_id = a.id GROUP BY a.name ORDER BY risk_score DESC;", "format": "table" }]
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Recent Findings & Provenance",
+      "datasource": { "type": "postgres", "uid": "CyberSentinel-PostgreSQL" },
+      "gridPos": { "x": 0, "y": 13, "w": 12, "h": 8 },
+      "targets": [{ "rawSql": "SELECT v.id, a.name AS asset, v.title, v.severity, v.scanner_source, v.evidence_type, v.status FROM vulnerabilities v JOIN assets a ON a.id = v.asset_id ORDER BY v.id DESC LIMIT 20;", "format": "table" }]
+    }
+  ]
+}
