@@ -3,6 +3,7 @@ import {
   apiRequest,
   clearAuthSession,
   getStoredRole,
+  getStoredToken,
   provenanceBadge,
   setAuthSession,
   SEVERITY_STYLES,
@@ -11,6 +12,7 @@ import AiSarvamView from './components/AiSarvamView';
 import AssetManagerView from './components/AssetManagerView';
 import DashboardView from './components/DashboardView';
 import LabDemoReportingView from './components/LabDemoReportingView';
+import LoginGatewayView from './components/LoginGatewayView';
 import RemediationAuditView from './components/RemediationAuditView';
 import RiskComplianceView from './components/RiskComplianceView';
 import ScannerVaptView from './components/ScannerVaptView';
@@ -43,6 +45,9 @@ const NAV_TABS: Array<{ id: TabId; label: string; badgeColor: string }> = [
 ];
 
 export default function App() {
+  const [portalEntered, setPortalEntered] = useState<boolean>(
+    () => Boolean(getStoredToken() || window.sessionStorage.getItem('cs_entered') === '1')
+  );
   const [activeTab, setActiveTab] = useState<TabId>('dashboard');
   const [userRole, setUserRole] = useState<RoleName>(getStoredRole());
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
@@ -105,12 +110,70 @@ export default function App() {
   }, [notify]);
 
   useEffect(() => {
-    refreshAll();
-  }, [refreshAll]);
+    apiRequest<AuthConfig>('/auth/config')
+      .then(setAuthConfig)
+      .catch(() => {});
+    if (portalEntered) {
+      refreshAll();
+    }
+  }, [portalEntered, refreshAll]);
 
   function openFindingModal(f: Finding) {
     setSelectedFinding(f);
     setTimeout(() => findingDialogRef.current?.showModal(), 0);
+  }
+
+  function handleSignOutToGateway() {
+    clearAuthSession();
+    window.sessionStorage.removeItem('cs_entered');
+    setCurrentUser(null);
+    setPortalEntered(false);
+    notify('Signed out to CyberSentinel GRC Gateway.', 'info');
+  }
+
+  async function handleGatewayAuthenticated(user: UserProfile) {
+    window.sessionStorage.setItem('cs_entered', '1');
+    setUserRole(user.role);
+    setCurrentUser(user);
+    setPortalEntered(true);
+    await refreshAll();
+  }
+
+  async function handleQuickEnterRole(role: RoleName) {
+    clearAuthSession();
+    window.localStorage.setItem('cs_demo_role', role);
+    window.sessionStorage.setItem('cs_entered', '1');
+    setUserRole(role);
+    setPortalEntered(true);
+    await refreshAll();
+  }
+
+  if (!portalEntered) {
+    return (
+      <>
+        {toast && (
+          <div role="status" aria-live="polite" className="fixed top-4 right-4 z-50 max-w-md">
+            <div
+              className={`px-4 py-3 rounded-xl font-extrabold text-sm border-2 shadow-lg ${
+                toast.tone === 'error'
+                  ? 'bg-[#fdf0f3] text-[#9f1239] border-[#e11d48]'
+                  : toast.tone === 'success'
+                  ? 'bg-[#edf7ef] text-[#065f46] border-[#059669]'
+                  : 'bg-[#ebf3fe] text-[#1e40af] border-[#2563eb]'
+              }`}
+            >
+              {toast.message}
+            </div>
+          </div>
+        )}
+        <LoginGatewayView
+          authConfig={authConfig}
+          onAuthenticated={(u) => handleGatewayAuthenticated(u)}
+          onQuickEnterRole={handleQuickEnterRole}
+          notify={notify}
+        />
+      </>
+    );
   }
 
   function handleRoleSwitch(nextRole: RoleName) {
@@ -192,6 +255,13 @@ export default function App() {
               className="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#141923] text-white hover:bg-[#293245]"
             >
               {currentUser ? `${currentUser.username} • Auth` : 'JWT Login'}
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOutToGateway}
+              className="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#fdf0f3] text-[#be123c] border border-[#e9a3b6] hover:bg-[#fbe2e8]"
+            >
+              Login Portal
             </button>
           </div>
         </div>
